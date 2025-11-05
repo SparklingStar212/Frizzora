@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="index.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
+    rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+  <div class="randomflier1"></div>
+  <div class="banner">
+    <div class="product">
+      <div class="soda"></div>
+    </div>
+    <img src="Images/ChatGPT Image Oct 1, 2025, 05_02_41 PM.png" alt="" width="200px">
+    <div class="brandNameDiv">
+      <P class="brandName">FRIZZORA</P>
+      <p class="brandSlogan">Fuel your day the natural way...</p>
+    </div>
+  </div>
+  <div class="about a">
+    <div class="aboutPDiv">
+      <p class="aboutP">About Us</p>
+    </div>
+    <p class="aboutUs">At Frizzora, we believe that every sip should be a burst of freshness.
+      Our drinks are crafted from natural fruit flavors, packed with energy,
+      and designed to keep you refreshed all day long.
+      No artificial fuss — just pure, fizzy goodness.
+    </p>
+    <img src="Images/apple-flavoured.png" alt="" width="500px" class="can-img">
+  </div>
+  <div class="about Why">
+    <div class="aboutPDiv">
+      <p class="aboutP">Why choose Frizzora?</p>
+    </div>
+    <div class="lists">
+      <ul>
+        <li>100% Natural Flavors</li>
+        <li>No Preservatives</li>
+        <li>Refreshing & Fizzy</li>
+        <li>Perfect for Any Moment</li>
+      </ul>
+    </div>
+    <img src="Images/mango-flavoured.png" alt="" class="can-img" width="500px">
+  </div>
+  <div class="about T">
+    <div class="testimonials">
+      <div class="aboutPDiv">
+        <p class="aboutP">Testimonials</p>
+      </div>
+      <div class="review">
+        <img src="Images/five-stars-7292866_1280.png" alt="" width="200px" class="T-img">
+        <p class="reviewStory">“Frizzora keeps me energized during long days at work. Love the taste!” <br><span>–
+            Favour Williams</span></p>
+      </div>
+    </div>
+    <img src="Images/grape-flavoured.png" alt="" width="500px" class="can-img">
+  </div>
+  <div class="about flav">
+    <div class="aboutPDiv flavP">
+      <p class="aboutP">Flavours</p>
+    </div>
+    <div class="slider" style="--width: 200px; --quantity: 5;">
+      <button class="slider-btn prev" aria-label="Previous flavour">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"></path>
+        </svg>
+      </button>
+
+      <div class="lists">
+        <div class="items" style="--position: 1;">
+          <img src="Images/apple-can.png" alt="Apple flavour can">
+        </div>
+        <div class="items" style="--position: 2;">
+          <img src="Images/mango-can.png" alt="Mango flavour can">
+        </div>
+        <div class="items" style="--position: 3;">
+          <img src="Images/strawberry-can.png" alt="Strawberry flavour can">
+        </div>
+        <div class="items" style="--position: 4;">
+          <img src="Images/pineapple-can.png" alt="Pineapple flavour can">
+        </div>
+        <div class="items" style="--position: 5;">
+          <img src="Images/grape-can.png" alt="Grape flavour can">
+        </div>
+      </div>
+
+      <button class="slider-btn next" aria-label="Next flavour">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+  <footer>
+    <p class="slogan">FUEL YOUR DAY THE NATURAL WAY...</p>
+    <div>
+      <p class="follow">
+        Follow Us
+      </p>
+      <div class="footer-img">
+        <img src="icons/mdi--facebook.svg" alt="" width="35px">
+        <img src="icons/prime--twitter.svg" alt="" width="35px">
+        <img src="icons/ri--instagram-line.svg" alt="" width="35px">
+        <img src="icons/mdi--linkedin.svg" alt="" width="35px">
+      </div>
+    </div>
+    <p>© 2025 Frizzora. Refreshment, redefined. </p>
+  </footer>
+
+  <script>
+    (function () {
+      const sliderLists = document.querySelector('.slider .lists');
+      const btnPrev = document.querySelector('.slider .prev');
+      const btnNext = document.querySelector('.slider .next');
+      if (!sliderLists || !btnPrev || !btnNext) return;
+
+      function scrollAmount(direction) {
+        const firstItem = sliderLists.querySelector('.items');
+        const gap = parseInt(getComputedStyle(sliderLists).gap) || 12;
+        const itemWidth = firstItem ? Math.round(firstItem.getBoundingClientRect().width) : Math.round(sliderLists.clientWidth * 0.8);
+        return (itemWidth + gap) * (direction === 'next' ? 1 : -1);
+      }
+
+      btnPrev.addEventListener('click', () => {
+        sliderLists.scrollBy({ left: scrollAmount('prev'), behavior: 'smooth' });
+      });
+      btnNext.addEventListener('click', () => {
+        sliderLists.scrollBy({ left: scrollAmount('next'), behavior: 'smooth' });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (!document.activeElement || document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA') return;
+        if (e.key === 'ArrowRight') { btnNext.click(); }
+        if (e.key === 'ArrowLeft') { btnPrev.click(); }
+      });
+    })();
+  </script>
+</body>
+
+</html>
